@@ -80,9 +80,8 @@ maintainer can review (ADR 004). As an agent:
   maintainer's review;
 - write the description for a reviewer outside the codebase's specialty: what
   changes for users or operators, the risk, and how you verified it;
-- never merge or approve a pull request without a maintainer's go-ahead for that
-  pull request, and never push to `main` except the bookkeeping files the
-  repository's `AGENTS.md` declares.
+- never merge, approve or turn on auto-merge for a pull request without a
+  maintainer's go-ahead for that pull request, and never push to `main`.
 
 ## Working in this repository
 
@@ -91,5 +90,12 @@ true (no "previously", no change-date annotations in descriptive text; chronolog
 belongs in ADRs and git history). Each fact lives in exactly one place: if it is
 about one codebase, it belongs in that codebase, not here. Record decisions that
 span repositories as ADRs in `docs/decisions/` and index them in its `README.md`.
-Rewrite `.context/SESSION_HANDOFF.md` at the end of any material session. It is
-this repository's one bookkeeping file: it goes straight to `main` (ADR 004).
+Rewrite `.context/SESSION_HANDOFF.md`, the session relay, at the end of any
+material session. It lives on the `handoff` branch, and `.context/` is that
+branch's worktree (ADR 004):
+
+```bash
+git worktree add .context handoff   # once per clone; move an existing .context aside first
+git -C .context pull --ff-only      # session start
+git -C .context commit -am "docs(handoff): <what changed>" && git -C .context push   # session end
+```
