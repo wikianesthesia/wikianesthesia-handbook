@@ -26,7 +26,10 @@ The organization is on GitHub's Team plan (web WEB-114), so GitHub can enforce t
 - **The author merges, normally through auto-merge.** When a pull request is ready for review, its author turns on auto-merge, with a merge commit. The reviewer's approval is then the last step: GitHub merges once CI passes. An author who wants to be there for the merge leaves auto-merge off and merges after the approval. Where GitHub doesn't offer auto-merge, the author merges after the approval.
 - **An approval stands through later pushes,** so merging a lower pull request's fix upward doesn't need a second one. An author who changes substance after an approval turns auto-merge off and asks for review again.
 - **Merge commits only;** never squash or rebase, never force-push. One pull request is still one revert: `git revert -m 1 <merge>`.
-- Stacked pull requests merge bottom-up. After each merge, check the next one's base and remaining diff, and let CI run again. In a stack, a pull request gets auto-merge once its base is `main`.
+- **Stacked pull requests merge bottom-up.**
+  - **Before the lower one merges,** point the one above it at the lower one's base. Merging deletes the lower one's branch, automatically where a repository does that, and GitHub may then close a pull request still based on it instead of moving it: it closed app #65 on 2026-12-11.
+  - **Turn on the upper one's auto-merge only after the lower one has merged,** so it can't land first with the lower one's changes.
+  - **After each merge,** check the next one's remaining diff, and let CI run again.
 
 **Agents.**
 - Agents branch, commit, push their branch, open the pull request and request the other maintainer's review.
